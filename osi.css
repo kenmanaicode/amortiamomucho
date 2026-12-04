@@ -1,0 +1,267 @@
+
+/* ==============================
+   ESTILOS GENERALES
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle, #200914, #080509 75%);
+    color: white;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* ==============================
+   CONTENEDOR PRINCIPAL
+============================== */
+
+.contenedor {
+    width: 100%;
+    max-width: 850px;
+    padding: 40px 15px;
+    margin: auto;
+}
+
+/* ==============================
+   TEXTO SUPERIOR
+============================== */
+
+.etiqueta {
+    color: #ff647d;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 10px #ff1744;
+}
+
+h1 {
+    font-size: clamp(32px, 6vw, 55px);
+    color: #ff526f;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px #ff1744,
+                 0 0 30px #ff1744;
+}
+
+/* ==============================
+   CORAZÓN GRANDE
+============================== */
+
+.corazon-contenedor {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    margin: 15px auto;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.3s ease;
+}
+
+.corazon-contenedor:active {
+    transform: scale(1.04);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 12px #ff1744);
+}
+
+/* ==============================
+   MENSAJE DEL CENTRO
+============================== */
+
+.mensaje-centro {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    pointer-events: none;
+    text-shadow: 0 0 15px #ff1744;
+}
+
+.mensaje-centro span {
+    color: white;
+    font-size: clamp(25px, 6vw, 45px);
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.mensaje-centro small {
+    color: #ff9bab;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+/* ==============================
+   SUBTÍTULO
+============================== */
+
+.subtitulo {
+    color: #e8bdca;
+    font-size: 17px;
+    margin: 15px 0 30px;
+    line-height: 1.6;
+}
+
+/* ==============================
+   BOTÓN
+============================== */
+
+button {
+    background: linear-gradient(135deg, #ff315b, #a90036);
+    color: white;
+
+    border: 1px solid #ff8298;
+    padding: 15px 30px;
+
+    border-radius: 35px;
+    font-size: 16px;
+    font-family: Georgia, serif;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 15px #ff1744,
+                0 0 30px #ff174455;
+
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #ff1744,
+                0 0 45px #ff1744;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* ==============================
+   CARTA ROMÁNTICA
+============================== */
+
+.carta {
+    max-width: 520px;
+    margin: 35px auto;
+    padding: 30px;
+
+    background: linear-gradient(
+        145deg,
+        #24101b,
+        #10080e
+    );
+
+    border: 1px solid #b82b50;
+    border-radius: 20px;
+
+    box-shadow: 0 0 25px #ff174422;
+
+    animation: aparecer 1s ease;
+}
+
+.carta h2 {
+    color: #ff647d;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.carta p {
+    color: #f0dce3;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.carta span {
+    color: #ff718b;
+    font-size: 17px;
+    font-style: italic;
+}
+
+/* OCULTAR CARTA */
+
+.oculto {
+    display: none;
+}
+
+/* ==============================
+   ANIMACIÓN DE ENTRADA
+============================== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   PIE DE PÁGINA
+============================== */
+
+footer {
+    margin-top: 40px;
+    padding-bottom: 20px;
+
+    color: #b58b99;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* ==============================
+   EFECTOS PARA CELULARES
+============================== */
+
+@media (max-width: 600px) {
+
+    .contenedor {
+        padding: 35px 10px;
+    }
+
+    .etiqueta {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .corazon-contenedor {
+        max-width: 100%;
+    }
+
+    .subtitulo {
+        font-size: 14px;
+    }
+
+    .carta {
+        padding: 22px;
+        margin: 25px 8px;
+    }
+
+    .carta p {
+        font-size: 14px;
+    }
+
+    button {
+        font-size: 14px;
+    }
+}
